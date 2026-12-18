@@ -14,9 +14,6 @@ Contract:
         the left part, right part, and result; empty for larger inputs.
 """
 
-from __future__ import annotations
-
-
 def merge_sort(array: list[int]) -> tuple[list[int], dict]:
     """Return a stably sorted copy of ``array`` using Merge Sort."""
     comparisons = 0
