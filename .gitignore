@@ -1,0 +1,3 @@
+# Python cache (all nested directories)
+__pycache__/
+*.py[cod]
