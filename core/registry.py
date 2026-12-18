@@ -187,13 +187,16 @@ _SPECS: list[AlgorithmSpec] = [
         worst="O(n + k)",
         space="O(n + k)",
         metric_name="operations",
-        metric_definition=_PENDING,
-        formula=_PENDING,
+        metric_definition=(
+            "Loop iterations across the 3 core passes: counting frequencies (n), "
+            "computing prefix sums (k - 1), and stable right-to-left placement (n)."
+        ),
+        formula="T(n, k) = 2n + k - 1 (for n >= 1, where k = max(A) + 1); 0 for n = 0.",
         color="#009E73",
         supports_negative=False,
         restrictions=(
-            "Integers only; k is the value range (max − min + 1). Marked as not supporting "
-            "negative values; set supports_negative=True once the implementation handles them."
+            "Non-negative integers only (0..max); k = max(A) + 1. "
+            "Raises ValueError if negative values are provided."
         ),
     ),
 ]
