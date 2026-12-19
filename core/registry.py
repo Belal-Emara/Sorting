@@ -162,7 +162,7 @@ _SPECS: list[AlgorithmSpec] = [
         best="O(n log n)",
         average="O(n log n)",
         worst="O(n²)",
-        space="O(log n) average (recursion stack, in-place)",
+        space="O(log n) average (explicit stack, in-place)",
         metric_name="comparisons",
         metric_definition=(
             "Number of element-to-element comparisons made while partitioning "
