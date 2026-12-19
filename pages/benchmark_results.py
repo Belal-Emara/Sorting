@@ -7,6 +7,7 @@ import streamlit as st
 from components import charts, state
 from components.results_table import (
     numeric_frame,
+    render_outputs,
     render_results_table,
     render_theory_table,
     render_traces,
@@ -36,6 +37,8 @@ def _latest_run() -> None:
             with st.expander(f"Traceback: {r.algorithm}"):
                 st.code(r.extras["traceback"], language=None)
 
+    st.markdown("**Sorted output**")
+    render_outputs(results, key="results_page")
     st.markdown("**Counted steps vs. Θ / recurrence**")
     render_theory_table(results, key="latest")
     st.markdown("**Step printouts**")
