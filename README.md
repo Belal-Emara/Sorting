@@ -2,7 +2,7 @@
 
 A Streamlit dashboard for comparing sorting algorithms (Insertion, Merge, Quick, Counting) on identical inputs. Algorithms plug in through one small interface, so teammates can add their code without touching the GUI.
 
-**Status of the algorithms:** `algorithms/*.py` are *clearly marked placeholders*. They contain no sorting logic, and the GUI shows them as "Unavailable". No benchmark numbers are ever shown unless a real algorithm produced them.
+**Status of the algorithms:** All four sorting algorithms (`insertion_sort`, `merge_sort`, `quick_sort`, `counting_sort`) are implemented in `algorithms/*.py` and available in the GUI. Any new placeholder marked with `IMPLEMENTED = False` is shown as "Unavailable", and no benchmark numbers are ever shown unless a real algorithm produced them.
 
 ## Install and run
 
@@ -83,7 +83,7 @@ Rules: algorithm modules must not import Streamlit, must return `(sorted_list, s
 
 ```
 main.py                     entry point, sidebar navigation
-algorithms/                 one module per algorithm (placeholders for now): insertion, merge, quick, counting
+algorithms/                 one module per algorithm: insertion, merge, quick, counting
 core/registry.py            central metadata: owners, complexity, formulas, availability
 core/benchmark.py           safe execution, timing, verification, comparison suite
 core/array_generator.py     random / sorted / reversed / custom input, seeds
