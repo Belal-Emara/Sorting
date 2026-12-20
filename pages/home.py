@@ -5,7 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from components import charts, state
-from components.results_table import render_results_table, render_traces
+from components.results_table import render_outputs, render_results_table, render_traces
 from components.styles import badge, page_header
 from core import registry
 from core.array_generator import (
@@ -200,6 +200,8 @@ def _summary(spec: InputSpec | None) -> None:
     else:
         cols[3].metric("Fastest", "—")
     render_results_table(results, key="home")
+    st.markdown("**Sorted output**")
+    render_outputs(results, key="home")
     st.markdown("**Steps**")
     render_traces(results)
     st.caption("Charts and the counted-vs-Θ table are on the **Benchmark Results** page.")

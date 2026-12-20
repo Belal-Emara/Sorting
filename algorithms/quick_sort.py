@@ -17,11 +17,14 @@ def quick_sort(array):
             trace.append(f"pivot={pivot} -> {arr}")
         return i
 
-    def sort(low, high):
-        if low < high:
+    if len(arr) > 1:
+        stack = [(0, len(arr) - 1)]
+        while stack:
+            low, high = stack.pop()
             p = partition(low, high)
-            sort(low, p - 1)
-            sort(p + 1, high)
+            if p + 1 < high:
+                stack.append((p + 1, high))
+            if low < p - 1:
+                stack.append((low, p - 1))
 
-    sort(0, len(arr) - 1)
     return arr, {"metric_name": "comparisons", "count": comparisons, "trace": trace}

@@ -159,6 +159,49 @@ def render_theory_table(results: list[RunResult], key: str = "theory") -> None:
     )
 
 
+OUTPUT_COMPACT_THRESHOLD = 40  # print every value up to this size; preview + CSV beyond
+
+
+def _render_output_body(r: RunResult, button_key: str) -> None:
+    assert r.output is not None
+    values = r.output
+    if len(values) <= OUTPUT_COMPACT_THRESHOLD:
+        st.code(str(values) if values else "[] (empty)", language=None)
+        return
+    st.code(f"{values[:12]} … {values[-12:]}", language=None)
+    st.caption(f"Showing first 12 and last 12 of {len(values):,} elements.")
+    st.download_button(
+        f"Download {r.algorithm} output (CSV)",
+        ",".join(map(str, values)).encode(),
+        file_name=f"{r.key}_sorted_output.csv",
+        mime="text/csv",
+        key=button_key,
+    )
+
+
+def render_outputs(results: list[RunResult], key: str = "outputs", nested: bool = False) -> None:
+    """Sorted output arrays returned by each executed algorithm.
+
+    nested=True is for use inside another expander (Streamlit forbids nesting),
+    so the output is shown under a plain label instead of its own expander.
+    """
+    with_output = [r for r in results if r.output is not None]
+    if not with_output:
+        st.caption("No sorted output available for this run.")
+        return
+    for idx, r in enumerate(with_output):
+        assert r.output is not None
+        suffix = "" if r.status == "ok" else f" ({STATUS_LABELS.get(r.status, r.status)})"
+        button_key = f"dl_out_{key}_{r.key}_{idx}"
+        if nested:
+            st.markdown(f"**Sorted output** · {len(r.output):,} item(s){suffix}")
+            _render_output_body(r, button_key)
+            continue
+        label = f"{r.algorithm} · {len(r.output):,} item(s){suffix}"
+        with st.expander(label, expanded=len(with_output) <= 4):
+            _render_output_body(r, button_key)
+
+
 def render_traces(results: list[RunResult], nested: bool = False) -> None:
     """Step printouts that algorithms returned in stats['trace'].
 

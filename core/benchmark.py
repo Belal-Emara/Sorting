@@ -55,6 +55,7 @@ class RunResult:
     repeats: int = 1
     trace: list[str] = field(default_factory=list)  # optional step printout
     trace_truncated: bool = False
+    output: list[int] | None = None  # sorted array returned by the algorithm
 
     @property
     def time_ms(self) -> float | None:
@@ -145,6 +146,7 @@ def run_algorithm(
     raw_trace = [str(line) for line in (stats.get("trace") or [])]
     base.trace = raw_trace[:MAX_TRACE_LINES]
     base.trace_truncated = len(raw_trace) > MAX_TRACE_LINES
+    base.output = list(output)
     base.sorted_ok = sorted_ok
     base.permutation_ok = permutation_ok
     base.input_unmodified = input_unmodified
@@ -196,6 +198,7 @@ def run_suite(
             for spec in runnable:
                 result = run_algorithm(spec, data, kind, repeats)
                 result.trace, result.trace_truncated = [], False
+                result.output = None
                 results.append(result)
                 done += 1
                 if progress:

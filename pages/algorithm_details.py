@@ -5,6 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from components import state
+from components.results_table import render_outputs
 from components.styles import badge, page_header
 from core import registry
 from core.benchmark import UNAVAILABLE, FAILED
@@ -29,6 +30,8 @@ def _measured(spec: registry.AlgorithmSpec) -> None:
         st.error(r.message)
     if r.extras:
         st.caption("Extra stats: " + ", ".join(f"{k} = {v}" for k, v in r.extras.items()))
+    if r.output is not None:
+        render_outputs([r], key=f"details_{spec.key}", nested=True)
     if r.trace:  # this card is already inside an expander, so no nested expander here
         st.markdown(f"**Steps** · {len(r.trace)} line(s)")
         st.code("\n".join(r.trace), language=None)
